@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://cliugeufwq8nn"]
+
+[ext_resource type="PackedScene" uid="uid://c574odfiocu4" path="res://Scenes/unit_base.tscn" id="1_qlf30"]
+[ext_resource type="Texture2D" uid="uid://cqbo6v8bxtgtx" path="res://Sprites/Characters/tile_0108.png" id="2_j68qu"]
+[ext_resource type="Script" uid="uid://dtbraweaxwfjs" path="res://Scripts/unit_ai.gd" id="2_reops"]
+
+[node name="unit_AI" instance=ExtResource("1_qlf30")]
+
+[node name="AI" type="Node" parent="." index="0" groups=["UnitAI"]]
+script = ExtResource("2_reops")
+
+[node name="Sprite" parent="." index="1"]
+texture = ExtResource("2_j68qu")

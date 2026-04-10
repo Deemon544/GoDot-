@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://c574odfiocu4"]
+
+[ext_resource type="Script" uid="uid://cxjmm8i6qsrdc" path="res://Scripts/unit.gd" id="1_2vsbj"]
+[ext_resource type="Texture2D" uid="uid://bpgebaup8d8g8" path="res://Sprites/Characters/tile_0087.png" id="1_yagyl"]
+[ext_resource type="Script" uid="uid://ciqetm4rb13wi" path="res://Scripts/unit_health_bar.gd" id="3_aj46g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yagyl"]
+radius = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2vsbj"]
+bg_color = Color(0.20871013, 0.20871016, 0.20871004, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aj46g"]
+bg_color = Color(1, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.20784314, 0.20784314, 0.20784314, 1)
+
+[node name="Unit_Base" type="Area2D" groups=["Unit"]]
+script = ExtResource("1_2vsbj")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_yagyl")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 5.0
+target_desired_distance = 5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_yagyl")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -9.0
+offset_top = -12.0
+offset_right = 170.99998
+offset_bottom = 15.0
+scale = Vector2(0.1, 0.1)
+theme_override_styles/background = SubResource("StyleBoxFlat_2vsbj")
+theme_override_styles/fill = SubResource("StyleBoxFlat_aj46g")
+value = 50.0
+show_percentage = false
+script = ExtResource("3_aj46g")
